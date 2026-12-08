@@ -58,6 +58,9 @@ public class ImageAnalyzerImp implements ImageAnalyzer {
 	private ImageData tryToAnalyzeImageUsingImageMagick(IMOps format) {
 		try {
 			List<String> output = executeAnalyzeCommandInImageMagick(format);
+			if (output.size() > 1) {
+				// Layered TIFF
+			}
 			return parseImageData(output);
 		} catch (InterruptedException e) {
 			Thread.currentThread().interrupt();
