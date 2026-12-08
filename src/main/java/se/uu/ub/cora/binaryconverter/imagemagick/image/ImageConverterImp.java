@@ -22,8 +22,6 @@ import java.text.MessageFormat;
 
 import org.im4java.core.ConvertCmd;
 import org.im4java.core.IMOperation;
-import org.im4java.core.IdentifyCmd;
-import org.im4java.process.ArrayListOutputConsumer;
 
 import se.uu.ub.cora.binaryconverter.image.ImageConverter;
 import se.uu.ub.cora.binaryconverter.imagemagick.IMOperationFactory;
@@ -41,8 +39,7 @@ public class ImageConverterImp implements ImageConverter {
 
 	@Override
 	public void convertAndResizeUsingWidth(String inputPath, String outputPath, int width) {
-		IMOperation imOperation = createIMOperationUsingInputPath(inputPath);
-		// IMOperation imOperation = checkIfLayeredImageAndReturnImOperation(inputPath);
+		IMOperation imOperation = createIMOperationUsingInputPath(inputPath + "[0]");
 
 		imOperation.addRawArgs("-colorspace", "sRGB");
 		imOperation.addRawArgs("-background", "white", "-alpha", "remove", "-alpha", "off");
@@ -57,27 +54,6 @@ public class ImageConverterImp implements ImageConverter {
 		String message = createErrorMessageConvertAndResizeToJpeg(inputPath, width);
 		tryToRunImageMagickJpeg(imOperation, message);
 	}
-
-	//// SPIKE STARTS
-	private IMOperation checkIfLayeredImageAndReturnImOperation(String inputPath) {
-		IMOperation imOperation = createIMOperationUsingInputPath(inputPath);
-
-		ArrayListOutputConsumer output = new ArrayListOutputConsumer();
-		IdentifyCmd identify = new IdentifyCmd();
-		identify.setOutputConsumer(output);
-		try {
-			identify.run(imOperation);
-			if (output.getOutput().size() > 1) {
-				return createIMOperationUsingInputPath(inputPath + "[0]");
-			}
-			return imOperation;
-		} catch (Exception e) {
-			// TODO Auto-generated catch block
-			throw new RuntimeException("it broke! " + e.getMessage());
-		}
-	}
-
-	//// SPIKE ENDS
 
 	private IMOperation createIMOperationUsingInputPath(String inputPath) {
 		IMOperation imOperation = imOperationFactory.factor();
