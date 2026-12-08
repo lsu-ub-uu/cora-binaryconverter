@@ -70,7 +70,7 @@ public class ImageConverterTest {
 		IMOperationSpy imOperation = (IMOperationSpy) imOperationFactory.MCR
 				.getReturnValue("factor", 0);
 
-		assertFirstArgumentAddImage(imOperation, 0, SOME_TEMP_INPUT_PATH);
+		assertFirstArgumentAddImage(imOperation, 0, SOME_TEMP_INPUT_PATH + "[0]");
 		imOperation.MCR.assertParameterAsEqual("addRawArgs", 0, "arg0",
 				asArray("-colorspace", "sRGB"));
 		imOperation.MCR.assertParameterAsEqual("addRawArgs", 1, "arg0",
@@ -124,8 +124,8 @@ public class ImageConverterTest {
 				realConvertCmd);
 
 		imageMagickReal.convertAndResizeUsingWidth(
-				"/home/pere/workspace/cora-fitnesse/FitNesseRoot/files/testResources/sagradaFamilia.tiff",
-				"/home/pere/workspace/cora-fitnesse/FitNesseRoot/files/testResources/b", 600);
+				"/home/pere/Documents/Alvin/alvin-record_21600-ATTACHMENT-0001-master.tiff",
+				"/home/pere/Documents/Alvin/output", 600);
 	}
 
 	@Test

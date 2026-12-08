@@ -39,7 +39,7 @@ public class ImageConverterImp implements ImageConverter {
 
 	@Override
 	public void convertAndResizeUsingWidth(String inputPath, String outputPath, int width) {
-		IMOperation imOperation = createIMOperationUsingInputPath(inputPath);
+		IMOperation imOperation = createIMOperationUsingInputPath(inputPath + "[0]");
 
 		imOperation.addRawArgs("-colorspace", "sRGB");
 		imOperation.addRawArgs("-background", "white", "-alpha", "remove", "-alpha", "off");
