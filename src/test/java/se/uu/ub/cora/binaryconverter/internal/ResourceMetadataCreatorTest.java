@@ -1,5 +1,5 @@
 /*
- * Copyright 2023, 2025 Uppsala University Library
+ * Copyright 2023, 2025, 2026 Uppsala University Library
  *
  * This file is part of Cora.
  *
@@ -50,7 +50,8 @@ public class ResourceMetadataCreatorTest {
 	@BeforeMethod
 	private void beforeMethod() {
 		setUpClientDataFactory();
-		imageData = new ImageData("someResolution", "someWidth", "someHeight", "someSize");
+		imageData = new ImageData("someResolution", "someWidth", "someHeight", "someSize",
+				"someNoOfLayers");
 		setUpRecordGroup();
 
 		resourceMetadataCreator = new ResourceMetadataCreatorImp();

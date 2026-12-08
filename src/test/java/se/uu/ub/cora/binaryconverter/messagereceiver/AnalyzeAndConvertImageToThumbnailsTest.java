@@ -72,13 +72,13 @@ public class AnalyzeAndConvertImageToThumbnailsTest {
 	private ImageAnalyzerSpy analyzerMedium;
 	private ImageAnalyzerSpy analyzerLarge;
 	private ImageData imageDataMaster = new ImageData("resMaster", "widthMaster", "heightMaster",
-			"sizeMaster");
+			"sizeMaster", "layersMaster");
 	private ImageData imageDataThumbnail = new ImageData("resThumbnail", "widthThumbnail",
-			"heightThumbnail", "sizeSmall");
+			"heightThumbnail", "sizeSmall", "layersSmall");
 	private ImageData imageDataMedium = new ImageData("resMedium", "widthMedium", "heightMedium",
-			"sizeMedium");
+			"sizeMedium", "layersMedium");
 	private ImageData imageDataLarge = new ImageData("resLarge", "widthLarge", "heightLarge",
-			"sizeLarge");
+			"sizeLarge", "layersLarge");
 	private ArchivePathBuilderSpy archivePathBuilder;
 	private StreamPathBuilderSpy streamPathBuilder;
 	private ResourceMetadataCreatorSpy resourceMetadataCreator;

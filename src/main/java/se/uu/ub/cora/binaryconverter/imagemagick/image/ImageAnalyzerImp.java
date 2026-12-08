@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 Uppsala University Library
+ * Copyright 2023, 2026 Uppsala University Library
  *
  * This file is part of Cora.
  *
@@ -91,7 +91,8 @@ public class ImageAnalyzerImp implements ImageAnalyzer {
 	private ImageData parseImageData(List<String> result) {
 		String[] imageData = prepareOutputFromImageMagick(result);
 		return new ImageData(imageData[IMAGE_DATA_RESOLUTION], imageData[IMAGE_DATA_WIDTH],
-				imageData[IMAGE_DATA_HEIGHT], imageData[IMAGE_DATA_SIZE]);
+				imageData[IMAGE_DATA_HEIGHT], imageData[IMAGE_DATA_SIZE],
+				String.valueOf(result.size()));
 	}
 
 	private String[] prepareOutputFromImageMagick(List<String> result) {
