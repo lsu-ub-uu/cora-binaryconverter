@@ -41,10 +41,12 @@ public class ResourceMetadataCreatorImp implements ResourceMetadataCreator {
 		var height = createAtomic(HEIGHT, imageData.height());
 		var width = createAtomic(WIDTH, imageData.width());
 		var resolution = createAtomic(RESOLUTION, imageData.resolution());
+		var noOfLayers = createAtomic("noOfLayers", imageData.noOfLayers());
 
 		masterG.addChild(height);
 		masterG.addChild(width);
 		masterG.addChild(resolution);
+		masterG.addChild(noOfLayers);
 	}
 
 	private ClientDataAtomic createAtomic(String nameInData, String value) {
@@ -65,7 +67,6 @@ public class ResourceMetadataCreatorImp implements ResourceMetadataCreator {
 		var mimeType = createAtomic("mimeType", mimeTypenIn);
 		var height = createAtomic(HEIGHT, imageData.height());
 		var width = createAtomic(WIDTH, imageData.width());
-		var noOfLayers = createAtomic("noOfLayers", imageData.noOfLayers());
 
 		thumbnailGroup.addChild(id);
 		thumbnailGroup.addChild(resourceLink);
@@ -73,7 +74,6 @@ public class ResourceMetadataCreatorImp implements ResourceMetadataCreator {
 		thumbnailGroup.addChild(mimeType);
 		thumbnailGroup.addChild(height);
 		thumbnailGroup.addChild(width);
-		thumbnailGroup.addChild(noOfLayers);
 
 		return thumbnailGroup;
 	}

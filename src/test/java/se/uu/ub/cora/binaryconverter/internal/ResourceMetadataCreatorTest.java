@@ -128,10 +128,8 @@ public class ResourceMetadataCreatorTest {
 
 		var width = clientDataFactory.MCR.assertCalledParametersReturn(
 				"factorAtomicUsingNameInDataAndValue", "width", imageData.width());
-		var noOfLayers = clientDataFactory.MCR.assertCalledParametersReturn(
-				"factorAtomicUsingNameInDataAndValue", "noOfLayers", imageData.noOfLayers());
 
-		clientDataFactory.MCR.assertNumberOfCallsToMethod("factorAtomicUsingNameInDataAndValue", 6);
+		clientDataFactory.MCR.assertNumberOfCallsToMethod("factorAtomicUsingNameInDataAndValue", 5);
 		clientDataFactory.MCR.assertNumberOfCallsToMethod(
 				"factorResourceLinkUsingNameInDataAndTypeAndIdAndMimeType", 1);
 
@@ -141,9 +139,8 @@ public class ResourceMetadataCreatorTest {
 		group.MCR.assertParameters("addChild", 3, mimeType);
 		group.MCR.assertParameters("addChild", 4, height);
 		group.MCR.assertParameters("addChild", 5, width);
-		group.MCR.assertParameters("addChild", 6, noOfLayers);
 
-		group.MCR.assertNumberOfCallsToMethod("addChild", 7);
+		group.MCR.assertNumberOfCallsToMethod("addChild", 6);
 	}
 
 	@Test
@@ -167,9 +164,18 @@ public class ResourceMetadataCreatorTest {
 				.assertCalledParametersReturn("getFirstGroupWithNameInData", "master");
 		usedMasterG.MCR.assertCalledParameters("removeAllChildrenWithNameInData",
 				height.getNameInData());
+
+		var noOfLayers = clientDataFactory.MCR.assertCalledParametersReturn(
+				"factorAtomicUsingNameInDataAndValue", "noOfLayers", imageData.noOfLayers());
+
+		clientDataFactory.MCR.assertNumberOfCallsToMethod("factorAtomicUsingNameInDataAndValue", 4);
+
 		masterGroup.MCR.assertParameters("addChild", 0, height);
 		masterGroup.MCR.assertParameters("addChild", 1, width);
 		masterGroup.MCR.assertParameters("addChild", 2, resolution);
+		masterGroup.MCR.assertParameters("addChild", 3, noOfLayers);
+
+		masterGroup.MCR.assertNumberOfCallsToMethod("addChild", 4);
 	}
 
 	@Test
