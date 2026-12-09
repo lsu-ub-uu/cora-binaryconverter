@@ -37,7 +37,7 @@ public class ImageAnalyzerImp implements ImageAnalyzer {
 	private static final int IMAGE_DATA_WIDTH = 1;
 	private static final int IMAGE_DATA_HEIGHT = 2;
 	private static final int IMAGE_DATA_SIZE = 3;
-	private static final String FORMAT_DPI_WIDTH_HEIGHT_SIZE = "%xx%y %w %h %B";
+	private static final String FORMAT_DPI_WIDTH_HEIGHT_SIZE_NEWLINE = "%xx%y %w %h %B \n";
 	private static final String SPLIT_REGEX = " ";
 	private String imagePath;
 
@@ -58,9 +58,6 @@ public class ImageAnalyzerImp implements ImageAnalyzer {
 	private ImageData tryToAnalyzeImageUsingImageMagick(IMOps format) {
 		try {
 			List<String> output = executeAnalyzeCommandInImageMagick(format);
-			if (output.size() > 1) {
-				// Layered TIFF
-			}
 			return parseImageData(output);
 		} catch (InterruptedException e) {
 			Thread.currentThread().interrupt();
@@ -83,16 +80,16 @@ public class ImageAnalyzerImp implements ImageAnalyzer {
 	}
 
 	private IMOps addImageAndSetFormat(String imagePath) {
-		imOperation.format(FORMAT_DPI_WIDTH_HEIGHT_SIZE);
+		imOperation.format(FORMAT_DPI_WIDTH_HEIGHT_SIZE_NEWLINE);
 		imOperation.addImage(imagePath);
 		return imOperation;
 	}
 
 	private ImageData parseImageData(List<String> result) {
+		String noOfLayers = String.valueOf(result.size());
 		String[] imageData = prepareOutputFromImageMagick(result);
 		return new ImageData(imageData[IMAGE_DATA_RESOLUTION], imageData[IMAGE_DATA_WIDTH],
-				imageData[IMAGE_DATA_HEIGHT], imageData[IMAGE_DATA_SIZE],
-				String.valueOf(result.size()));
+				imageData[IMAGE_DATA_HEIGHT], imageData[IMAGE_DATA_SIZE], noOfLayers);
 	}
 
 	private String[] prepareOutputFromImageMagick(List<String> result) {

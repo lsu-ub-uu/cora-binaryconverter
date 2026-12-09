@@ -38,7 +38,7 @@ import se.uu.ub.cora.binaryconverter.internal.BinaryConverterException;
 
 public class ImageAnalyzerTest {
 
-	private static final String FORMAT_DPI_WIDTH_HEIGHT_SIZE = "%xx%y %w %h %B";
+	private static final String FORMAT_DPI_WIDTH_HEIGHT_SIZE_NEWLINE = "%xx%y %w %h %B \n";
 	private static final String SOME_TEMP_PATH = "/someTempPath";
 	private IdentifyCmdSpy identifyCmd;
 	private IMOperationSpy imOperation;
@@ -99,7 +99,7 @@ public class ImageAnalyzerTest {
 
 		imageMagick.analyze();
 
-		assertEquals(imOperation.callsInOrder.toString(), "[%xx%y %w %h %B, /someTempPath]");
+		assertEquals(imOperation.callsInOrder.toString(), "[%xx%y %w %h %B \n, /someTempPath]");
 	}
 
 	@Test
@@ -112,7 +112,7 @@ public class ImageAnalyzerTest {
 				.getParameterForMethodAndCallNumberAndParameter("addImage", 0, "arg0");
 
 		assertEquals(pathAsArray[0], SOME_TEMP_PATH);
-		imOperation.MCR.assertParameters("format", 0, FORMAT_DPI_WIDTH_HEIGHT_SIZE);
+		imOperation.MCR.assertParameters("format", 0, FORMAT_DPI_WIDTH_HEIGHT_SIZE_NEWLINE);
 
 		identifyCmd.MCR.assertParameters("setOutputConsumer", 0, outputConsumer);
 		identifyCmd.MCR.assertParameters("run", 0, imOperation);
@@ -184,7 +184,7 @@ public class ImageAnalyzerTest {
 	@Test(enabled = false)
 	public void testRealAnalyze() {
 		ImageAnalyzerImp imageMagickReal = new ImageAnalyzerImp(
-				"/home/olov/workspace/IMG_20161005_130203.jpg");
+				"/home/olov/workspace/IMG_20200807_130336.jpg");
 
 		ImageData analyze = imageMagickReal.analyze();
 
@@ -194,11 +194,14 @@ public class ImageAnalyzerTest {
 	@Test(enabled = false)
 	public void testRealAnalyze2() {
 		ImageAnalyzerImp imageMagickReal = new ImageAnalyzerImp(
-				"/home/olov/workspace/th-1561237634.jpg");
-
-		ImageData analyze = imageMagickReal.analyze();
-
-		System.out.println("ImageData" + analyze);
+				"/home/olov/workspace/alvin-record_20832-ATTACHMENT-0001-master.tiff");
+		try {
+			ImageData analyze = imageMagickReal.analyze();
+			System.out.println("ImageData" + analyze);
+		} catch (Exception e) {
+			// TODO: handle exception
+			System.err.println(e);
+		}
 	}
 
 	@Test(enabled = false)
