@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 Uppsala University Library
+ * Copyright 2023, 2026 Uppsala University Library
  *
  * This file is part of Cora.
  *
@@ -55,7 +55,6 @@ public class ImageAnalyzerTest {
 
 		ArrayList<String> returnedOutput = new ArrayList<>(List.of("72x72 2560 1440 3000"));
 		outputConsumer.MRV.setDefaultReturnValuesSupplier("getOutput", () -> returnedOutput);
-
 	}
 
 	private void setUpSpies() {
@@ -65,7 +64,7 @@ public class ImageAnalyzerTest {
 	}
 
 	@Test
-	public void testAnalyzeImage() throws Exception {
+	public void testAnalyzeImage() {
 		setUpSpies();
 
 		ImageData imageData = imageMagick.analyze();
@@ -74,10 +73,28 @@ public class ImageAnalyzerTest {
 		assertEquals(imageData.width(), "2560");
 		assertEquals(imageData.height(), "1440");
 		assertEquals(imageData.size(), "3000");
+		assertEquals(imageData.noOfLayers(), "1");
 	}
 
 	@Test
-	public void testMakeSureCallsToImOperationAreDoneInCorrectOrderAsItIsVital() throws Exception {
+	public void testAnalyzeImageMultiLayer() {
+		ArrayList<String> returnedOutput = new ArrayList<>(
+				List.of("72x72 2560 1440 3000", "172x172 3560 2440 4000"));
+		outputConsumer.MRV.setDefaultReturnValuesSupplier("getOutput", () -> returnedOutput);
+
+		setUpSpies();
+
+		ImageData imageData = imageMagick.analyze();
+
+		assertEquals(imageData.resolution(), "72x72");
+		assertEquals(imageData.width(), "2560");
+		assertEquals(imageData.height(), "1440");
+		assertEquals(imageData.size(), "3000");
+		assertEquals(imageData.noOfLayers(), "2");
+	}
+
+	@Test
+	public void testMakeSureCallsToImOperationAreDoneInCorrectOrderAsItIsVital() {
 		setUpSpies();
 
 		imageMagick.analyze();
@@ -86,7 +103,7 @@ public class ImageAnalyzerTest {
 	}
 
 	@Test
-	public void testAnalyzeImageCallsImageMagick() throws Exception {
+	public void testAnalyzeImageCallsImageMagick() {
 		setUpSpies();
 
 		imageMagick.analyze();
@@ -104,7 +121,7 @@ public class ImageAnalyzerTest {
 	}
 
 	@Test
-	public void testAnalyzeThrowImageConverterException() throws Exception {
+	public void testAnalyzeThrowImageConverterException() {
 		setUpSpies();
 		identifyCmd.MRV.setAlwaysThrowException("run", new RuntimeException("Error from spy"));
 
@@ -118,7 +135,7 @@ public class ImageAnalyzerTest {
 	}
 
 	@Test
-	public void testInterrumpedException() throws Exception {
+	public void testInterrumpedException() {
 		setUpSpies();
 		identifyCmd.throwInterruptException = Optional
 				.of(new InterruptedException("someInterruptException"));
@@ -141,7 +158,7 @@ public class ImageAnalyzerTest {
 	}
 
 	@Test
-	public void testAnalyzeImageMagickReturnLessValuesThanExpected() throws Exception {
+	public void testAnalyzeImageMagickReturnLessValuesThanExpected() {
 		setUpSpies();
 		ArrayList<String> returnedOutput = new ArrayList<>(List.of("2560 1440"));
 		outputConsumer.MRV.setDefaultReturnValuesSupplier("getOutput", () -> returnedOutput);
@@ -158,14 +175,14 @@ public class ImageAnalyzerTest {
 	}
 
 	@Test
-	public void testCheckRealVariablesInitialized() throws Exception {
+	public void testCheckRealVariablesInitialized() {
 		assertNotNull(imageMagick.identifyCmd);
 		assertNotNull(imageMagick.imOperation);
 		assertNotNull(imageMagick.outputConsumer);
 	}
 
 	@Test(enabled = false)
-	public void testRealAnalyze() throws Exception {
+	public void testRealAnalyze() {
 		ImageAnalyzerImp imageMagickReal = new ImageAnalyzerImp(
 				"/home/olov/workspace/IMG_20161005_130203.jpg");
 
@@ -175,7 +192,7 @@ public class ImageAnalyzerTest {
 	}
 
 	@Test(enabled = false)
-	public void testRealAnalyze2() throws Exception {
+	public void testRealAnalyze2() {
 		ImageAnalyzerImp imageMagickReal = new ImageAnalyzerImp(
 				"/home/olov/workspace/th-1561237634.jpg");
 
@@ -185,7 +202,7 @@ public class ImageAnalyzerTest {
 	}
 
 	@Test(enabled = false)
-	public void testRealAnalyze3() throws Exception {
+	public void testRealAnalyze3() {
 		ImageAnalyzerImp imageMagickReal = new ImageAnalyzerImp(
 				"/home/olov/workspace/KKH_D_002.tif");
 

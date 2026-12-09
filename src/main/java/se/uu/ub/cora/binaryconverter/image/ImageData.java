@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 Uppsala University Library
+ * Copyright 2023, 2026 Uppsala University Library
  *
  * This file is part of Cora.
  *
@@ -18,6 +18,6 @@
  */
 package se.uu.ub.cora.binaryconverter.image;
 
-public record ImageData(String resolution, String width, String height, String size) {
-
+public record ImageData(String resolution, String width, String height, String size,
+		String noOfLayers) {
 }

@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 Uppsala University Library
+ * Copyright 2023, 2026 Uppsala University Library
  *
  * This file is part of Cora.
  *
@@ -28,7 +28,8 @@ public class ImageAnalyzerSpy implements ImageAnalyzer {
 	public MethodCallRecorder MCR = new MethodCallRecorder();
 	public MethodReturnValues MRV = new MethodReturnValues();
 
-	ImageData imageData = new ImageData("someResolution", "someWidth", "someHeight", "someSize");
+	ImageData imageData = new ImageData("someResolution", "someWidth", "someHeight", "someSize",
+			"someNoOfLayers");
 
 	public ImageAnalyzerSpy() {
 		MCR.useMRV(MRV);
