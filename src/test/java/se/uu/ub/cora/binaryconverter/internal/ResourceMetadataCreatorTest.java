@@ -159,14 +159,21 @@ public class ResourceMetadataCreatorTest {
 		ClientDataAtomic resolution = (ClientDataAtomic) clientDataFactory.MCR
 				.assertCalledParametersReturn("factorAtomicUsingNameInDataAndValue", "resolution",
 						imageData.resolution());
+		ClientDataAtomic noOfLayers = (ClientDataAtomic) clientDataFactory.MCR
+				.assertCalledParametersReturn("factorAtomicUsingNameInDataAndValue", "noOfLayers",
+						imageData.noOfLayers());
 
 		ClientDataGroupSpy usedMasterG = (ClientDataGroupSpy) recordGroup.MCR
 				.assertCalledParametersReturn("getFirstGroupWithNameInData", "master");
+
 		usedMasterG.MCR.assertCalledParameters("removeAllChildrenWithNameInData",
 				height.getNameInData());
-
-		var noOfLayers = clientDataFactory.MCR.assertCalledParametersReturn(
-				"factorAtomicUsingNameInDataAndValue", "noOfLayers", imageData.noOfLayers());
+		usedMasterG.MCR.assertCalledParameters("removeAllChildrenWithNameInData",
+				width.getNameInData());
+		usedMasterG.MCR.assertCalledParameters("removeAllChildrenWithNameInData",
+				resolution.getNameInData());
+		usedMasterG.MCR.assertCalledParameters("removeAllChildrenWithNameInData",
+				noOfLayers.getNameInData());
 
 		clientDataFactory.MCR.assertNumberOfCallsToMethod("factorAtomicUsingNameInDataAndValue", 4);
 

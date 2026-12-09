@@ -38,6 +38,7 @@ public class ResourceMetadataCreatorImp implements ResourceMetadataCreator {
 		masterG.removeAllChildrenWithNameInData(HEIGHT);
 		masterG.removeAllChildrenWithNameInData(WIDTH);
 		masterG.removeAllChildrenWithNameInData(RESOLUTION);
+		masterG.removeAllChildrenWithNameInData("noOfLayers");
 		var height = createAtomic(HEIGHT, imageData.height());
 		var width = createAtomic(WIDTH, imageData.width());
 		var resolution = createAtomic(RESOLUTION, imageData.resolution());
