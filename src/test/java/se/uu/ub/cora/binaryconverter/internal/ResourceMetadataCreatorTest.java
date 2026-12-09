@@ -63,6 +63,8 @@ public class ResourceMetadataCreatorTest {
 		createAtomic("resolution", "someResolution");
 		createAtomic("width", "someWidth");
 		createAtomic("height", "someHeight");
+		createAtomic("fileSize", "someSize");
+		createAtomic("noOfLayers", "someNoOfLayers");
 	}
 
 	private void createAtomic(String nameInData, String value) {
@@ -91,58 +93,47 @@ public class ResourceMetadataCreatorTest {
 
 	@Test
 	public void testCallCreateMetadataForRepresentation() {
-
 		ClientDataGroup representationDataGroup = resourceMetadataCreator
 				.createMetadataForRepresentation(PATH_TO_STREAM, RECORD_ID, "someRepresentation",
 						IMAGE_JPEG, imageData);
 
-		assertCreateAndUpdateMetadataForRespresentation("someRepresentation", imageData, 0, 0);
+		assertCreateAndUpdateMetadataForRespresentation("someRepresentation", imageData, 0);
 		clientDataFactory.MCR.assertReturn("factorGroupUsingNameInData", 0,
 				representationDataGroup);
 	}
 
 	private void assertCreateAndUpdateMetadataForRespresentation(String representationName,
-			ImageData imageData, int representationCallNr, int fAtomicCallNr) {
+			ImageData imageData, int representationCallNr) {
 
 		clientDataFactory.MCR.assertParameters("factorGroupUsingNameInData", representationCallNr,
 				representationName);
 		ClientDataGroupSpy group = (ClientDataGroupSpy) clientDataFactory.MCR
 				.getReturnValue("factorGroupUsingNameInData", representationCallNr);
 
-		clientDataFactory.MCR.assertParameters("factorAtomicUsingNameInDataAndValue", fAtomicCallNr,
-				"resourceId", PATH_TO_STREAM);
-		var resourceId = clientDataFactory.MCR.getReturnValue("factorAtomicUsingNameInDataAndValue",
-				fAtomicCallNr);
-		fAtomicCallNr++;
+		var resourceId = clientDataFactory.MCR.assertCalledParametersReturn(
+				"factorAtomicUsingNameInDataAndValue", "resourceId", PATH_TO_STREAM);
 
 		var resourceLink = clientDataFactory.MCR.assertCalledParametersReturn(
 				"factorResourceLinkUsingNameInDataAndTypeAndIdAndMimeType", representationName,
 				"binary", RECORD_ID, IMAGE_JPEG);
 
-		clientDataFactory.MCR.assertParameters("factorAtomicUsingNameInDataAndValue", fAtomicCallNr,
-				"fileSize", imageData.size());
-		var fileSize = clientDataFactory.MCR.getReturnValue("factorAtomicUsingNameInDataAndValue",
-				fAtomicCallNr);
-		fAtomicCallNr++;
+		var fileSize = clientDataFactory.MCR.assertCalledParametersReturn(
+				"factorAtomicUsingNameInDataAndValue", "fileSize", imageData.size());
 
-		clientDataFactory.MCR.assertParameters("factorAtomicUsingNameInDataAndValue", fAtomicCallNr,
-				"mimeType", IMAGE_JPEG);
-		var mimeType = clientDataFactory.MCR.getReturnValue("factorAtomicUsingNameInDataAndValue",
-				fAtomicCallNr);
-		fAtomicCallNr++;
+		var mimeType = clientDataFactory.MCR.assertCalledParametersReturn(
+				"factorAtomicUsingNameInDataAndValue", "mimeType", IMAGE_JPEG);
 
-		clientDataFactory.MCR.assertParameters("factorAtomicUsingNameInDataAndValue", fAtomicCallNr,
-				"height", imageData.height());
-		var height = clientDataFactory.MCR.getReturnValue("factorAtomicUsingNameInDataAndValue",
-				fAtomicCallNr);
-		fAtomicCallNr++;
+		var height = clientDataFactory.MCR.assertCalledParametersReturn(
+				"factorAtomicUsingNameInDataAndValue", "height", imageData.height());
 
-		clientDataFactory.MCR.assertParameters("factorAtomicUsingNameInDataAndValue", fAtomicCallNr,
-				"width", imageData.width());
-		var width = clientDataFactory.MCR.getReturnValue("factorAtomicUsingNameInDataAndValue",
-				fAtomicCallNr);
+		var width = clientDataFactory.MCR.assertCalledParametersReturn(
+				"factorAtomicUsingNameInDataAndValue", "width", imageData.width());
+		var noOfLayers = clientDataFactory.MCR.assertCalledParametersReturn(
+				"factorAtomicUsingNameInDataAndValue", "noOfLayers", imageData.noOfLayers());
 
-		clientDataFactory.MCR.assertNumberOfCallsToMethod("factorAtomicUsingNameInDataAndValue", 5);
+		clientDataFactory.MCR.assertNumberOfCallsToMethod("factorAtomicUsingNameInDataAndValue", 6);
+		clientDataFactory.MCR.assertNumberOfCallsToMethod(
+				"factorResourceLinkUsingNameInDataAndTypeAndIdAndMimeType", 1);
 
 		group.MCR.assertParameters("addChild", 0, resourceId);
 		group.MCR.assertParameters("addChild", 1, resourceLink);
@@ -150,8 +141,9 @@ public class ResourceMetadataCreatorTest {
 		group.MCR.assertParameters("addChild", 3, mimeType);
 		group.MCR.assertParameters("addChild", 4, height);
 		group.MCR.assertParameters("addChild", 5, width);
+		group.MCR.assertParameters("addChild", 6, noOfLayers);
 
-		group.MCR.assertNumberOfCallsToMethod("addChild", 6);
+		group.MCR.assertNumberOfCallsToMethod("addChild", 7);
 	}
 
 	@Test

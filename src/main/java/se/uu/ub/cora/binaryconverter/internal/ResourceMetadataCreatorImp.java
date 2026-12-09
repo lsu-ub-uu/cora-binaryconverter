@@ -1,5 +1,5 @@
 /*
- * Copyright 2023, 2025 Uppsala University Library
+ * Copyright 2023, 2025, 2026 Uppsala University Library
  *
  * This file is part of Cora.
  *
@@ -23,7 +23,6 @@ import se.uu.ub.cora.clientdata.ClientDataAtomic;
 import se.uu.ub.cora.clientdata.ClientDataGroup;
 import se.uu.ub.cora.clientdata.ClientDataProvider;
 import se.uu.ub.cora.clientdata.ClientDataRecordGroup;
-import se.uu.ub.cora.clientdata.ClientDataResourceLink;
 
 public class ResourceMetadataCreatorImp implements ResourceMetadataCreator {
 
@@ -39,16 +38,17 @@ public class ResourceMetadataCreatorImp implements ResourceMetadataCreator {
 		masterG.removeAllChildrenWithNameInData(HEIGHT);
 		masterG.removeAllChildrenWithNameInData(WIDTH);
 		masterG.removeAllChildrenWithNameInData(RESOLUTION);
-		ClientDataAtomic height = ClientDataProvider.createAtomicUsingNameInDataAndValue(HEIGHT,
-				imageData.height());
-		ClientDataAtomic width = ClientDataProvider.createAtomicUsingNameInDataAndValue(WIDTH,
-				imageData.width());
-		ClientDataAtomic resolution = ClientDataProvider
-				.createAtomicUsingNameInDataAndValue(RESOLUTION, imageData.resolution());
+		var height = createAtomic(HEIGHT, imageData.height());
+		var width = createAtomic(WIDTH, imageData.width());
+		var resolution = createAtomic(RESOLUTION, imageData.resolution());
 
 		masterG.addChild(height);
 		masterG.addChild(width);
 		masterG.addChild(resolution);
+	}
+
+	private ClientDataAtomic createAtomic(String nameInData, String value) {
+		return ClientDataProvider.createAtomicUsingNameInDataAndValue(nameInData, value);
 	}
 
 	@Override
@@ -57,19 +57,15 @@ public class ResourceMetadataCreatorImp implements ResourceMetadataCreator {
 		ClientDataGroup thumbnailGroup = ClientDataProvider
 				.createGroupUsingNameInData(representation);
 
-		ClientDataAtomic id = ClientDataProvider.createAtomicUsingNameInDataAndValue("resourceId",
-				pathToStream);
-		ClientDataResourceLink resourceLink = ClientDataProvider
+		var id = createAtomic("resourceId", pathToStream);
+		var resourceLink = ClientDataProvider
 				.createResourceLinkUsingNameInDataAndTypeAndIdAndMimeType(representation, "binary",
 						recordId, mimeTypenIn);
-		ClientDataAtomic fileSize = ClientDataProvider
-				.createAtomicUsingNameInDataAndValue("fileSize", imageData.size());
-		ClientDataAtomic mimeType = ClientDataProvider
-				.createAtomicUsingNameInDataAndValue("mimeType", mimeTypenIn);
-		ClientDataAtomic height = ClientDataProvider.createAtomicUsingNameInDataAndValue(HEIGHT,
-				imageData.height());
-		ClientDataAtomic width = ClientDataProvider.createAtomicUsingNameInDataAndValue(WIDTH,
-				imageData.width());
+		var fileSize = createAtomic("fileSize", imageData.size());
+		var mimeType = createAtomic("mimeType", mimeTypenIn);
+		var height = createAtomic(HEIGHT, imageData.height());
+		var width = createAtomic(WIDTH, imageData.width());
+		var noOfLayers = createAtomic("noOfLayers", imageData.noOfLayers());
 
 		thumbnailGroup.addChild(id);
 		thumbnailGroup.addChild(resourceLink);
@@ -77,6 +73,7 @@ public class ResourceMetadataCreatorImp implements ResourceMetadataCreator {
 		thumbnailGroup.addChild(mimeType);
 		thumbnailGroup.addChild(height);
 		thumbnailGroup.addChild(width);
+		thumbnailGroup.addChild(noOfLayers);
 
 		return thumbnailGroup;
 	}
@@ -92,8 +89,7 @@ public class ResourceMetadataCreatorImp implements ResourceMetadataCreator {
 		ClientDataGroup recordInfo = recordGroup.getFirstChildOfTypeAndName(ClientDataGroup.class,
 				RECORD_INFO);
 		recordInfo.removeAllChildrenWithNameInData(STATUS);
-		ClientDataAtomic statusUploaded = ClientDataProvider
-				.createAtomicUsingNameInDataAndValue(STATUS, status);
+		ClientDataAtomic statusUploaded = createAtomic(STATUS, status);
 		recordInfo.addChild(statusUploaded);
 	}
 
