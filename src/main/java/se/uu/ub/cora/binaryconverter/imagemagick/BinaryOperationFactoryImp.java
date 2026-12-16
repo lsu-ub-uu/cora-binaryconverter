@@ -63,10 +63,12 @@ public class BinaryOperationFactoryImp implements BinaryOperationFactory {
 		OpjProcessRunnerFactory processRunnerFactory = new OpjProcessRunnerFactoryImp();
 		OpjCommand command = new OpjCommandImp(processRunnerFactory);
 		OpjParameters parameters = new OpjParametersImp();
+		OpjParameters iccParameters = new OpjParametersImp();
 		ImageConverter imageConverter = factorImageConverter();
 		FilesWrapper filesWrapper = new FilesWrapperImp();
 
-		return new Jp2ConverterUsingOpj(command, parameters, imageConverter, filesWrapper);
+		return new Jp2ConverterUsingOpj(command, parameters, iccParameters, imageConverter,
+				filesWrapper);
 	}
 
 }

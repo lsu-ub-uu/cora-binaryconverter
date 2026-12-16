@@ -37,7 +37,7 @@ public class OpjParametersTest {
 	}
 
 	@Test
-	public void testInputPath() throws Exception {
+	public void testInputPath() {
 		String path = "/some/input/path";
 		params.inputPath(path);
 		Assert.assertEquals(params.getInputPath(), path);
@@ -51,7 +51,7 @@ public class OpjParametersTest {
 	}
 
 	@Test
-	public void testOutputPath() throws Exception {
+	public void testOutputPath() {
 		String path = "/some/output/Path";
 		params.outputPath(path);
 		Assert.assertEquals(params.getOutputPath(), path);
@@ -59,115 +59,115 @@ public class OpjParametersTest {
 	}
 
 	@Test
-	public void testPsnrQuality() throws Exception {
+	public void testPsnrQuality() {
 		params.psnrQuality(10, 20, 30, 40, 50);
 		assertOpsPresentInParamListAndInOrder("-q", "10,20,30,40,50");
 	}
 
 	@Test
-	public void testPsnrQualityOnlyOneValue() throws Exception {
+	public void testPsnrQualityOnlyOneValue() {
 		params.psnrQuality(50);
 		assertOpsPresentInParamListAndInOrder("-q", "50");
 	}
 
 	@Test
-	public void testTileSize() throws Exception {
+	public void testTileSize() {
 		params.tileSize(1024, 1024);
 		assertOpsPresentInParamListAndInOrder("-t", "1024,1024");
 	}
 
 	@Test
-	public void testCompressionRatio() throws Exception {
+	public void testCompressionRatio() {
 		params.compressionRatio(50, 40, 30, 20, 10);
 		assertOpsPresentInParamListAndInOrder("-r", "50,40,30,20,10");
 	}
 
 	@Test
-	public void testCompressionRatioOnlyOneValue() throws Exception {
+	public void testCompressionRatioOnlyOneValue() {
 		params.compressionRatio(50);
 		assertOpsPresentInParamListAndInOrder("-r", "50");
 	}
 
 	@Test
-	public void testResolutions() throws Exception {
+	public void testResolutions() {
 		params.numOfResolutions(7);
 		assertOpsPresentInParamListAndInOrder("-n", "7");
 	}
 
 	@Test
-	public void testPrecinctSizeOnlyOneValueIsRepeatedToCreateAPair() throws Exception {
+	public void testPrecinctSizeOnlyOneValueIsRepeatedToCreateAPair() {
 		params.precinctSize(64);
 		assertOpsPresentInParamListAndInOrder("-c", "[64,64]");
 	}
 
 	@Test
-	public void testPrecinctSize() throws Exception {
+	public void testPrecinctSize() {
 		params.precinctSize(256, 128);
 		assertOpsPresentInParamListAndInOrder("-c", "[256,128]");
 	}
 
 	@Test
-	public void testMultiplePrecinctSizesWithUnevenAmountOfValues() throws Exception {
+	public void testMultiplePrecinctSizesWithUnevenAmountOfValues() {
 		params.precinctSize(256, 256, 128);
 		assertOpsPresentInParamListAndInOrder("-c", "[256,256],[128,128]");
 	}
 
 	@Test
-	public void testCodeBlockSize() throws Exception {
+	public void testCodeBlockSize() {
 		params.codeBlockSize(64, 64);
 		assertOpsPresentInParamListAndInOrder("-b", "64,64");
 	}
 
 	@Test
-	public void testProgressionOrder() throws Exception {
+	public void testProgressionOrder() {
 		params.progressionOrder("RCLP");
 		assertOpsPresentInParamListAndInOrder("-p", "RCLP");
 	}
 
 	@Test
-	public void testEnableSop() throws Exception {
+	public void testEnableSop() {
 		params.enableSop();
 		assertTrue(params.getParamsList().contains("-SOP"));
 	}
 
 	@Test
-	public void testEnableEph() throws Exception {
+	public void testEnableEph() {
 		params.enableEph();
 		assertTrue(params.getParamsList().contains("-EPH"));
 	}
 
 	@Test
-	public void testEnablePlt() throws Exception {
+	public void testEnablePlt() {
 		params.enablePlt();
 		assertTrue(params.getParamsList().contains("-PLT"));
 	}
 
 	@Test
-	public void testEnableTlm() throws Exception {
+	public void testEnableTlm() {
 		params.enableTlm();
 		assertTrue(params.getParamsList().contains("-TLM"));
 	}
 
 	@Test
-	public void testNumberOfThreads() throws Exception {
+	public void testNumberOfThreads() {
 		params.numberOfThreads(4);
 		assertOpsPresentInParamListAndInOrder("-threads", "4");
 	}
 
 	@Test
-	public void testNumberOfThreadsUseAllCores() throws Exception {
+	public void testNumberOfThreadsUseAllCores() {
 		params.numberOfThreads(0);
 		assertOpsPresentInParamListAndInOrder("-threads", "ALL_CPUS");
 	}
 
 	@Test
-	public void testTilePartDivider() throws Exception {
+	public void testTilePartDivider() {
 		params.tilePartDivider("r");
 		assertOpsPresentInParamListAndInOrder("-TP", "R");
 	}
 
 	@Test
-	public void testMultipleCommands() throws Exception {
+	public void testMultipleCommands() {
 		params.inputPath("/input/path");
 		params.outputPath("/output/path");
 		params.enableEph();
@@ -198,7 +198,7 @@ public class OpjParametersTest {
 	}
 
 	@Test
-	public void testAddFirst() throws Exception {
+	public void testAddFirst() {
 		params.inputPath("/input/path");
 		params.outputPath("/output/path");
 
@@ -208,4 +208,46 @@ public class OpjParametersTest {
 		assertEquals(params.getParamsList().size(), 5);
 		assertEquals(params.getParamsList().get(0), "someCommand");
 	}
+
+	@Test
+	public void testIccOverwriteOriginal() {
+		params.enableIccOverwriteOriginal();
+		assertTrue(params.getParamsList().contains("-overwrite_original"));
+	}
+
+	@Test
+	public void testIccProfile() {
+		params.enableIccProfile();
+		assertTrue(params.getParamsList().contains("-ICC_Profile"));
+	}
+
+	@Test
+	public void testIccInputPath() {
+		String path = "/some/input/path";
+		params.iccInputPath(path);
+		Assert.assertEquals(params.getIccInputPath(), path);
+		assertOpsPresentInParamListAndInOrder("-tagsFromFile", path);
+	}
+
+	@Test
+	public void testIccOutputPath() {
+		String path = "/some/output/Path";
+		params.iccOutputPath(path);
+		Assert.assertEquals(params.getIccOutputPath(), path);
+		assertTrue(params.getParamsList().contains(path));
+	}
+
+	@Test
+	public void testMultipleIccCommands() {
+		params.enableIccOverwriteOriginal();
+		params.iccInputPath("/input/path");
+		params.enableIccProfile();
+		params.iccOutputPath("/output/path");
+
+		assertTrue(params.getParamsList().contains("-overwrite_original"));
+		assertOpsPresentInParamListAndInOrder("-tagsFromFile", "/input/path");
+		assertTrue(params.getParamsList().contains("-ICC_Profile"));
+		assertTrue(params.getParamsList().contains("/output/path"));
+	}
+
 }

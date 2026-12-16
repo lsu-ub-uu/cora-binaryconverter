@@ -43,7 +43,7 @@ public class OpjCommandImpTest {
 	}
 
 	@Test
-	public void testCompress() throws Exception {
+	public void testCompress() {
 
 		command.compress(parameters);
 
@@ -57,7 +57,7 @@ public class OpjCommandImpTest {
 	}
 
 	@Test
-	public void testDecompress() throws Exception {
+	public void testDecompress() {
 
 		command.decompress(parameters);
 
@@ -70,14 +70,26 @@ public class OpjCommandImpTest {
 
 	}
 
+	@Test
+	public void test() {
+
+		command.copyIccProfile(parameters);
+
+		parameters.MCR.assertParameters("opjCommand", 0, "exiftool");
+
+		runnerFactory.MCR.assertParameters("factor", 0, parameters);
+
+		OpjProcessRunnerSpy processRunner = getProcesseRunner();
+		processRunner.MCR.assertParameters("runOpjProcess", 0);
+
+	}
+
 	private OpjProcessRunnerSpy getProcesseRunner() {
-		OpjProcessRunnerSpy processRunner = (OpjProcessRunnerSpy) runnerFactory.MCR
-				.getReturnValue("factor", 0);
-		return processRunner;
+		return (OpjProcessRunnerSpy) runnerFactory.MCR.getReturnValue("factor", 0);
 	}
 
 	@Test
-	public void testOnlyForTest() throws Exception {
+	public void testOnlyForTest() {
 
 		OpjCommandImp commandImp = (OpjCommandImp) command;
 		assertEquals(commandImp.onlyForTestGetOpjProcessRunnerFactory(), runnerFactory);

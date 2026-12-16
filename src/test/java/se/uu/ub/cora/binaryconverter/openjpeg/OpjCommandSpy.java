@@ -44,4 +44,9 @@ public class OpjCommandSpy implements OpjCommand {
 		MCR.addCall("parameters", parameters);
 	}
 
+	@Override
+	public void copyIccProfile(OpjParameters parameters) {
+		MCR.addCall("parameters", parameters);
+	}
+
 }

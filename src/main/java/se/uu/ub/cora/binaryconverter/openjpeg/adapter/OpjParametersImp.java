@@ -203,4 +203,39 @@ public class OpjParametersImp implements OpjParameters {
 	public void opjCommand(String command) {
 		params.add(0, command);
 	}
+
+	@Override
+	public void enableIccOverwriteOriginal() {
+		params.add("-overwrite_original");
+	}
+
+	@Override
+	public void iccInputPath(String path) {
+		this.inputPath = path;
+		params.add("-tagsFromFile");
+		params.add(inputPath);
+
+	}
+
+	@Override
+	public String getIccInputPath() {
+		return inputPath;
+	}
+
+	@Override
+	public void enableIccProfile() {
+		params.add("-ICC_Profile");
+	}
+
+	@Override
+	public void iccOutputPath(String path) {
+		this.outputPath = path;
+		params.add(outputPath);
+	}
+
+	@Override
+	public String getIccOutputPath() {
+		return outputPath;
+	}
+
 }

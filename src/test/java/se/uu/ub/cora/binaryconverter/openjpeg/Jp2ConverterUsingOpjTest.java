@@ -19,6 +19,7 @@
 package se.uu.ub.cora.binaryconverter.openjpeg;
 
 import static org.testng.Assert.assertEquals;
+import static org.testng.Assert.assertSame;
 import static org.testng.Assert.assertTrue;
 import static org.testng.Assert.fail;
 
@@ -39,6 +40,7 @@ public class Jp2ConverterUsingOpjTest {
 
 	private OpjCommandSpy opjCommand;
 	private OpjParametersSpy opjParameters;
+	private OpjParametersSpy iccParameters;
 	private ImageConverterSpy converterToTiff;
 	private FilesWrapperSpy filesWrapper;
 
@@ -49,14 +51,15 @@ public class Jp2ConverterUsingOpjTest {
 	private void beforeMethod() {
 		opjCommand = new OpjCommandSpy();
 		opjParameters = new OpjParametersSpy();
+		iccParameters = new OpjParametersSpy();
 		converterToTiff = new ImageConverterSpy();
 		filesWrapper = new FilesWrapperSpy();
 
 		opjParameters.MRV.setDefaultReturnValuesSupplier("getOutputPath",
 				() -> SOME_TEMP_OUTPUT_PATH + ".jp2");
 
-		converter = new Jp2ConverterUsingOpj(opjCommand, opjParameters, converterToTiff,
-				filesWrapper);
+		converter = new Jp2ConverterUsingOpj(opjCommand, opjParameters, iccParameters,
+				converterToTiff, filesWrapper);
 	}
 
 	@Test
@@ -89,6 +92,10 @@ public class Jp2ConverterUsingOpjTest {
 		assertOpjParameters(callNr, tempSymbolicLink);
 		opjCommand.MCR.assertParameters("compress", callNr, opjParameters);
 
+		assertSame(((Jp2ConverterUsingOpj) converter).onlyForTestGetIccParameters(), iccParameters);
+		assertIccParameters(callNr, tempSymbolicLink);
+		opjCommand.MCR.assertParameters("copyIccProfile", callNr, iccParameters);
+
 		filesWrapper.MCR.assertParameters("move", callNr, SOME_TEMP_OUTPUT_PATH + ".jp2",
 				SOME_TEMP_OUTPUT_PATH);
 		filesWrapper.MCR.assertParameters("delete", callNr, tempSymbolicLink);
@@ -120,6 +127,13 @@ public class Jp2ConverterUsingOpjTest {
 		opjParameters.MCR.assertParameters("enablePlt", callNr);
 		opjParameters.MCR.assertParameters("tilePartDivider", callNr, "R");
 		opjParameters.MCR.assertParameters("numberOfThreads", callNr, 6);
+	}
+
+	private void assertIccParameters(int callNr, String inputPath) {
+		iccParameters.MCR.assertParameters("enableIccOverwriteOriginal", callNr);
+		iccParameters.MCR.assertParameters("iccInputPath", callNr, inputPath);
+		iccParameters.MCR.assertParameters("enableIccProfile", callNr);
+		iccParameters.MCR.assertParameters("iccOutputPath", callNr, SOME_TEMP_OUTPUT_PATH + ".jp2");
 	}
 
 	private void assertParameterArrayValues(String method, String parameter,

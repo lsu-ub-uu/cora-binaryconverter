@@ -74,4 +74,12 @@ public interface OpjCommand {
 	 * 
 	 */
 	void decompress(OpjParameters parameters);
+
+	/**
+	 * Copies an ICC profile using the paths configured in the given parameters.
+	 *
+	 * @param parameters
+	 *            the parameters specifying the ICC profile input and output paths
+	 */
+	void copyIccProfile(OpjParameters parameters);
 }

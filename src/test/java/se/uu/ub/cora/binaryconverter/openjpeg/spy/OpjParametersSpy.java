@@ -35,6 +35,8 @@ public class OpjParametersSpy implements OpjParameters {
 		MRV.setDefaultReturnValuesSupplier("getParamsList", Collections::emptyList);
 		MRV.setDefaultReturnValuesSupplier("getInputPath", () -> "someInputPath");
 		MRV.setDefaultReturnValuesSupplier("getOutputPath", () -> "someOutputPath");
+		MRV.setDefaultReturnValuesSupplier("getIccInputPath", () -> "someInputPath");
+		MRV.setDefaultReturnValuesSupplier("getIccOutputPath", () -> "someOutputPath");
 	}
 
 	@Override
@@ -134,6 +136,36 @@ public class OpjParametersSpy implements OpjParameters {
 	@Override
 	public void opjCommand(String command) {
 		MCR.addCall("command", command);
+	}
+
+	@Override
+	public void enableIccOverwriteOriginal() {
+		MCR.addCall();
+	}
+
+	@Override
+	public void iccInputPath(String path) {
+		MCR.addCall("path", path);
+	}
+
+	@Override
+	public String getIccInputPath() {
+		return (String) MCR.addCallAndReturnFromMRV();
+	}
+
+	@Override
+	public void iccOutputPath(String path) {
+		MCR.addCall("path", path);
+	}
+
+	@Override
+	public String getIccOutputPath() {
+		return (String) MCR.addCallAndReturnFromMRV();
+	}
+
+	@Override
+	public void enableIccProfile() {
+		MCR.addCall();
 	}
 
 }

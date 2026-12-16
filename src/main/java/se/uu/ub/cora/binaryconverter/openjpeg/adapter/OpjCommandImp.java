@@ -45,4 +45,9 @@ public class OpjCommandImp implements OpjCommand {
 	public OpjProcessRunnerFactory onlyForTestGetOpjProcessRunnerFactory() {
 		return processRunnerFactory;
 	}
+
+	@Override
+	public void copyIccProfile(OpjParameters parameters) {
+		runProcess(parameters, "exiftool");
+	}
 }

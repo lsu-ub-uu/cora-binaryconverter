@@ -32,13 +32,16 @@ public class Jp2ConverterUsingOpj implements Jp2Converter {
 	private static final String JP2_EXTENSION = ".jp2";
 	private OpjCommand opjCommand;
 	private OpjParameters opjParameters;
+	private OpjParameters iccParameters;
 	private ImageConverter imageConverter;
 	private FilesWrapper filesWrapper;
 
 	public Jp2ConverterUsingOpj(OpjCommand opjCommand, OpjParameters opjParameters,
-			ImageConverter converterToTiff, FilesWrapper filesWrapper) {
+			OpjParameters iccParameters, ImageConverter converterToTiff,
+			FilesWrapper filesWrapper) {
 		this.opjCommand = opjCommand;
 		this.opjParameters = opjParameters;
+		this.iccParameters = iccParameters;
 		this.imageConverter = converterToTiff;
 		this.filesWrapper = filesWrapper;
 	}
@@ -91,19 +94,14 @@ public class Jp2ConverterUsingOpj implements Jp2Converter {
 	}
 
 	private void convertToJp2UsingOpenJpeg(String tempFile, String outputPath) {
-		opjParameters = setOpenJpeg2Settings(tempFile, outputPath);
+		setOpenJpeg2Settings(tempFile, outputPath);
 		opjCommand.compress(opjParameters);
+		setIccProfileSettings(tempFile, outputPath);
+		opjCommand.copyIccProfile(iccParameters);
 		filesWrapper.move(outputPath + JP2_EXTENSION, outputPath);
 	}
 
-	private OpjParameters setOpenJpeg2Settings(String tempFile, String outputPath) {
-		setStandardConvertionParameters();
-		opjParameters.inputPath(tempFile);
-		opjParameters.outputPath(outputPath + JP2_EXTENSION);
-		return opjParameters;
-	}
-
-	private void setStandardConvertionParameters() {
+	private void setOpenJpeg2Settings(String tempFile, String outputPath) {
 		opjParameters.codeBlockSize(64, 64);
 		opjParameters.precinctSize(256, 256);
 		opjParameters.tileSize(1024, 1024);
@@ -115,6 +113,15 @@ public class Jp2ConverterUsingOpj implements Jp2Converter {
 		opjParameters.enablePlt();
 		opjParameters.tilePartDivider("R");
 		opjParameters.numberOfThreads(6);
+		opjParameters.inputPath(tempFile);
+		opjParameters.outputPath(outputPath + JP2_EXTENSION);
+	}
+
+	private void setIccProfileSettings(String tempFile, String outputPath) {
+		iccParameters.enableIccOverwriteOriginal();
+		iccParameters.iccInputPath(tempFile);
+		iccParameters.enableIccProfile();
+		iccParameters.iccOutputPath(outputPath + JP2_EXTENSION);
 	}
 
 	public OpjCommand onlyForTestGetOpjCommand() {
@@ -123,6 +130,10 @@ public class Jp2ConverterUsingOpj implements Jp2Converter {
 
 	public OpjParameters onlyForTestGetOpjParameters() {
 		return opjParameters;
+	}
+
+	public OpjParameters onlyForTestGetIccParameters() {
+		return iccParameters;
 	}
 
 	public ImageConverter onlyForTestGetImageConverter() {

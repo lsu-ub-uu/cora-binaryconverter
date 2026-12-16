@@ -232,4 +232,47 @@ public interface OpjParameters {
 	 * add a command for the process to run (e.g. opj_compress)
 	 */
 	void opjCommand(String command);
+
+	/**
+	 * Write overwrite_original marker after each header packet (default: off)<br>
+	 * <br>
+	 * 
+	 */
+	void enableIccOverwriteOriginal();
+
+	/**
+	 * Sets the path to the input ICC profile.
+	 *
+	 * @param path
+	 *            the path to the ICC profile to use as input
+	 */
+	void iccInputPath(String path);
+
+	/**
+	 * Returns the path to the input ICC profile.
+	 *
+	 * @return the path to the input ICC profile
+	 */
+	String getIccInputPath();
+
+	/**
+	 * Sets the path to the output ICC profile.
+	 *
+	 * @param path
+	 *            the path to the ICC profile to write
+	 */
+	void iccOutputPath(String path);
+
+	/**
+	 * Returns the path to the output ICC profile.
+	 *
+	 * @return the path to the output ICC profile
+	 */
+	String getIccOutputPath();
+
+	/**
+	 * Enables ICC profile handling.
+	 */
+	void enableIccProfile();
+
 }
