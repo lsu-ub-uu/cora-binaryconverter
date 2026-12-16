@@ -108,7 +108,6 @@ public class Jp2ConverterUsingOpj implements Jp2Converter {
 		opjParameters.precinctSize(256, 256);
 		opjParameters.tileSize(1024, 1024);
 		opjParameters.numOfResolutions(7);
-		opjParameters.psnrQuality(60);
 		opjParameters.progressionOrder("RPCL");
 		opjParameters.enableEph();
 		opjParameters.enableSop();

@@ -60,7 +60,7 @@ public class Jp2ConverterUsingOpjTest {
 	}
 
 	@Test
-	public void testConvertToJp2UsingKnownMimeTypes() throws Exception {
+	public void testConvertToJp2UsingKnownMimeTypes() {
 		// Extensions known by openJPEG: BMP, PGM, PGX, PNG, PNM, PPM, RAW, RAWL, TGA, TIF
 		assertConvertToJp2UsingKnownMimeType(0, ".bmp", "image/bmp");
 		assertConvertToJp2UsingKnownMimeType(1, ".pgm", "image/x-portable-graymap");
@@ -69,8 +69,6 @@ public class Jp2ConverterUsingOpjTest {
 		assertConvertToJp2UsingKnownMimeType(4, ".ppm", "image/x-portable-pixmap");
 		assertConvertToJp2UsingKnownMimeType(5, ".tga", "image/x-tga");
 		assertConvertToJp2UsingKnownMimeType(6, ".tif", "image/tiff");
-		// assertConvertToJp2UsingKnownMimeType(8, ".pgx", "Not found by tika");
-		// assertConvertToJp2UsingKnownMimeType(9, ".rawl", "Not found by tika");
 
 		opjCommand.MCR.assertNumberOfCallsToMethod("compress", 7);
 
@@ -115,7 +113,6 @@ public class Jp2ConverterUsingOpjTest {
 		assertParameterArrayValues("precinctSize", "precinctSize", List.of(256, 256));
 		opjParameters.MCR.assertParameters("tileSize", callNr, 1024, 1024);
 		opjParameters.MCR.assertParameters("numOfResolutions", callNr, 7);
-		assertParameterArrayValues("psnrQuality", "psnrLayers", List.of(60));
 		opjParameters.MCR.assertParameters("progressionOrder", callNr, "RPCL");
 		opjParameters.MCR.assertParameters("enableEph", callNr);
 		opjParameters.MCR.assertParameters("enableSop", callNr);
